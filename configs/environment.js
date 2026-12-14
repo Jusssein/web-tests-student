@@ -9,7 +9,7 @@ try {
 
 export const baseURL = process.env.BASE_URL || 'https://testboard.avito.com';
 
-// Учётные данные нужны только тестам, использующим authedPage.
+// Учётные данные нужны для входа в браузере или подготовки объявлений через API.
 export function loadCredentials() {
   const email = process.env.E2E_USER_EMAIL?.trim();
   const password = process.env.E2E_USER_PASSWORD;

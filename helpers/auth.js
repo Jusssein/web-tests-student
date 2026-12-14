@@ -1,7 +1,7 @@
 import { baseURL } from '../configs/environment.js';
 
 export async function login(request, credentials) {
-  const response = await request.post('/api/v1/auth/login', { data: credentials });
+  const response = await request.post('/api/v1/auth/login', { data: credentials, maxRetries: 2 });
   if (!response.ok()) {
     // Не выводим тело ответа, пароль и токен в диагностические сообщения.
     throw new Error(`Ошибка входа через API: HTTP ${response.status()}`);
