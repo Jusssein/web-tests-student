@@ -8,55 +8,6 @@ JavaScript, Playwright Test и Chromium. В проекте 12 тестов. Дв
 | [tests/favorites](tests/favorites/favorites.spec.js) | Пустое избранное гостя, добавление, обновление страницы, удаление и поиск по двум объявлениям. |
 | [tests/practice](tests/practice/login.spec.js) | Проверка пустой формы входа и переход в профиль после авторизации через API. |
 
-## Настройка
-
-Нужны Git, Node.js версии 22.15 или новее и учебная учётная запись на [Testboard](https://testboard.avito.com/).
-
-```bash
-git clone https://github.com/Jusssein/web-tests-student.git
-cd web-tests-student
-npm ci
-npx playwright install chromium
-```
-
-Если проект уже есть на компьютере, перейдите в его каталог, обновите ветку `main` командой `git pull --ff-only origin main` и выполните обе команды установки.
-
-Создайте в корне проекта файл `.env` по образцу [.env.example](.env.example). В PowerShell используйте `Copy-Item .env.example .env`, в Bash — `cp .env.example .env`. Если файл уже заполнен, сохраните его.
-
-```dotenv
-BASE_URL=https://testboard.avito.com
-E2E_USER_EMAIL=
-E2E_USER_PASSWORD=
-```
-
-Укажите почту и пароль учебной учётной записи после знаков равенства. Можно передать эти же значения через переменные окружения. Для тестов избранного учётная запись нужна только для подготовки данных и очистки через API. В браузере пользователь остаётся гостем.
-
-По умолчанию тесты идут в один поток. При необходимости задайте число параллельных процессов в `E2E_WORKERS`. Если доступ к стенду идёт через прокси, укажите его адрес в `E2E_PROXY`.
-
-## Запуск
-
-Выполняйте команды из корня проекта.
-
-```bash
-# Имена и номера строк для запуска отдельных тестов
-npx playwright test tests/create tests/favorites --list
-
-# Один тест по фрагменту имени
-npx playwright test tests/create -g "цена 1 000 001"
-
-# Все 10 тестов лабораторной по три раза
-npx playwright test tests/create tests/favorites --repeat-each=3
-
-# Весь проект вместе с практикой
-npx playwright test
-```
-
-Для отдельного запуска любого сценария можно использовать путь и номер строки из списка, например `npx playwright test tests/favorites/favorites.spec.js:24`. Флаг `--headed` открывает браузер, `--debug` запускает пошаговую отладку.
-
-## Отчёт и разбор ошибок
-
-После прогона выполните `npx playwright show-report`. В отчёте выберите упавший тест, откройте Trace и проверьте действие, ожидаемое и фактическое значения, снимок страницы и сетевые запросы. Для остановки сервера нажмите Ctrl+C. Следующий запуск обновит отчёт.
-
 ## Данные и очистка
 
 Каждый тест получает новый контекст браузера. Фикстура `authedPage` устанавливает авторизацию только для тестов, которым нужен вход в браузере. В тесте публикации ID берётся из ответа на отправку формы. Для избранного фикстуры создают одно или два объявления через [API Testboard](https://testboard.avito.com/docs/swagger.json). Фотография находится в [assets/test-photo.png](assets/test-photo.png).
