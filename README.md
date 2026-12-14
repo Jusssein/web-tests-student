@@ -8,6 +8,25 @@ JavaScript, Playwright Test и Chromium. В проекте 12 тестов
 | [tests/favorites](tests/favorites/favorites.spec.js) | Пустое избранное гостя, добавление, обновление страницы, удаление и поиск по двум объявлениям |
 | [tests/practice](tests/practice/login.spec.js) | Проверка пустой формы входа и переход в профиль после авторизации через API |
 
+## Настройка, запуск и отчёт
+
+Нужны Node.js 22.15 или новее и учебная учётная запись Testboard. В корне проекта установите зависимости и Chromium:
+
+```sh
+npm ci
+npx playwright install chromium
+```
+
+Скопируйте [`.env.example`](.env.example) в `.env` и заполните `E2E_USER_EMAIL` и `E2E_USER_PASSWORD`. Значение `BASE_URL` оставьте из примера.
+
+```sh
+npx playwright test tests/create tests/favorites --repeat-each=3
+npx playwright test
+npx playwright show-report
+```
+
+Первая команда прогоняет сценарии ЛР №4 по три раза, вторая запускает все тесты проекта. Последняя открывает HTML-отчёт последнего прогона.
+
 ## Данные и очистка
 
 Каждый тест получает новый контекст браузера. Фикстура `authedPage` устанавливает авторизацию только для тестов, которым нужен вход в браузере. В тесте публикации ID берётся из ответа на отправку формы. Для избранного фикстуры создают одно или два объявления через [API Testboard](https://testboard.avito.com/docs/swagger.json). Фотография находится в [assets/test-photo.png](assets/test-photo.png)
